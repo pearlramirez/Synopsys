@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synopsys x Glean — Executive Value Proposition</title>
+  <style>
+    :root {
+      --artifact-background: var(--theme-background, #ffffff);
+      --artifact-background-light: var(--theme-background-light, #f6f6f6);
+      --artifact-background-mid: var(--theme-background-mid, #f0f0f0);
+      --artifact-border-light: var(--theme-border-light, #e5e5e5);
+      --artifact-border-dark: var(--theme-border-dark, #cccccc);
+      --artifact-primary-brand: var(--theme-primary-brand, #343ced);
+      --artifact-primary-highlight: var(--theme-primary-highlight, #1b1b1b);
+      --artifact-primary-hover: var(--theme-primary-hover, #404040);
+      --artifact-selected: var(--theme-selected, #e8e8e8);
+      --artifact-text-primary: var(--theme-text-primary, #1b1b1b);
+      --artifact-text-secondary: var(--theme-text-secondary, #727272);
+      --artifact-text-highlight: var(--theme-text-highlight, #fff8e5);
+      --artifact-accent-soft: #eef0ff;
+      --artifact-accent-text: #2e35b8;
+      --artifact-positive-background: #e9f7ef;
+      --artifact-positive-text: #1f4d2e;
+      --artifact-chip-background: #f6f3eb;
+      --artifact-chip-text: #51473e;
+      --artifact-warn-background: #fff5e8;
+      --artifact-warn-text: #7a4a17;
+      --artifact-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      --artifact-gradient: linear-gradient(135deg, var(--artifact-background-light), var(--artifact-accent-soft));
+    }
+
+    html[data-theme='dark'] {
+      --artifact-accent-soft: #1d2149;
+      --artifact-accent-text: #cdd2ff;
+      --artifact-positive-background: #12351f;
+      --artifact-positive-text: #d8f5df;
+      --artifact-chip-background: #2a2825;
+      --artifact-chip-text: #e7ded1;
+      --artifact-warn-background: #3d2b17;
+      --artifact-warn-text: #ffd8a6;
+      --artifact-shadow: 0 12px 30px rgba(0,0,0,0.26);
+      --artifact-gradient: linear-gradient(135deg, var(--artifact-background-light), var(--artifact-background-mid));
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--artifact-background);
+      color: var(--artifact-text-primary);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: var(--artifact-gradient);
+      border: 1px solid var(--artifact-border-light);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--artifact-shadow);
+      animation: fadeUp 0.45s ease;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--artifact-chip-background);
+      color: var(--artifact-chip-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.92fr);
+      gap: 22px;
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      max-width: 11ch;
+    }
+
+    .hero-sub {
+      margin: 16px 0 0;
+      max-width: 68ch;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--artifact-text-secondary);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--artifact-background);
+      color: var(--artifact-text-primary);
+      border: 1px solid var(--artifact-border-light);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-card,
+    .card,
+    .story-card,
+    .compare-card,
+    .outcome-card {
+      background: var(--artifact-background);
+      border: 1px solid var(--artifact-border-light);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--artifact-shadow);
+    }
+
+    .hero-card .label,
+    .section-label {
+      display: inline-flex;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: var(--artifact-accent-soft);
+      color: var(--artifact-accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero-card .thesis {
+      font-size: 23px;
+      line-height: 1.34;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p,
+    .card p,
+    .story-card p,
+    .compare-card p,
+    .outcome-card p,
+    .card li,
+    .story-card li,
+    .compare-card li,
+    .outcome-card li {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--artifact-text-secondary);
+    }
+
+    .section {
+      margin-top: 22px;
+      animation: fadeUp 0.45s ease;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .section-kicker {
+      max-width: 60ch;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--artifact-text-secondary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .priority-card h3,
+    .card h3,
+    .story-card h3,
+    .outcome-card h3,
+    .compare-card h3,
+    .compare-card h4 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+
+    .priority-card ul,
+    .compare-card ul,
+    .story-card ul,
+    .card ul,
+    .outcome-card ul {
+      padding-left: 18px;
+      margin: 12px 0 0;
+    }
+
+    .priority-card li + li,
+    .compare-card li + li,
+    .story-card li + li,
+    .card li + li,
+    .outcome-card li + li {
+      margin-top: 8px;
+    }
+
+    .priority-card {
+      background: var(--artifact-background);
+      border: 1px solid var(--artifact-border-light);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--artifact-shadow);
+    }
+
+    .priority-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--artifact-accent-soft);
+      color: var(--artifact-accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid var(--artifact-border-light);
+    }
+
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .outcome-card {
+      min-height: 100%;
+    }
+
+    .outcome-card .topline {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--artifact-accent-text);
+      margin-bottom: 10px;
+    }
+
+    .compare-card.good {
+      background: var(--artifact-positive-background);
+      color: var(--artifact-positive-text);
+      border-color: var(--artifact-positive-background);
+    }
+
+    .compare-card.caution {
+      background: var(--artifact-warn-background);
+      color: var(--artifact-warn-text);
+      border-color: var(--artifact-warn-background);
+    }
+
+    .compare-card.good p,
+    .compare-card.good li,
+    .compare-card.good h4,
+    .compare-card.caution p,
+    .compare-card.caution li,
+    .compare-card.caution h4 {
+      color: inherit;
+    }
+
+    .talk-track {
+      margin-top: 18px;
+      background: var(--artifact-background-light);
+      border: 1px solid var(--artifact-border-light);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .talk-track p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--artifact-text-primary);
+      margin: 0;
+    }
+
+    .story-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-metric {
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      color: var(--artifact-text-primary);
+    }
+
+    .foot-note {
+      margin-top: 16px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--artifact-text-secondary);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media screen and (max-width: 980px) {
+      .shell { padding: 18px; }
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .outcome-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        display: block;
+      }
+    }
+
+    @media print {
+      body {
+        margin: 0;
+        padding: 0.4in 0.6in;
+        background: #fff;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .container, .dashboard, .shell, main {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      [style*="position:sticky"], [style*="position: sticky"],
+      [class*="topbar"], [class*="navbar"], [class*="header"][class*="sticky"] {
+        position: static !important;
+      }
+
+      section, [class*="section"], .header {
+        break-inside: avoid;
+        margin-bottom: 20px !important;
+      }
+
+      [class*="card"], [class*="Card"] {
+        break-inside: avoid;
+        padding: 18px !important;
+        box-shadow: none !important;
+        border: 1px solid rgba(0,0,0,0.08);
+      }
+
+      [class*="grid"], [class*="row"] {
+        gap: 10px !important;
+        margin-bottom: 20px !important;
+      }
+
+      [class*="chart"], [class*="Chart"] {
+        break-inside: avoid;
+        height: 240px !important;
+      }
+
+      [class*="chart"][class*="tall"], [class*="Chart"][class*="tall"],
+      [class*="chart"][class*="full"], [class*="Chart"][class*="full"] {
+        height: 280px !important;
+      }
+
+      table, thead, .funnel, .heatmap, .list, .goals {
+        break-inside: avoid;
+      }
+
+      [class*="quote-list"], [class*="scroll"],
+      [style*="max-height"], [style*="overflow"] {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      [class*="tab-panel"], [class*="tabpanel"] {
+        display: block !important;
+      }
+
+      [class*="tab-bar"], [class*="tabs"]:not([class*="panel"]) {
+        display: none !important;
+      }
+
+      [class*="fade"], [class*="animate"], [class*="slide"] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      button, [role="button"], .interactive-only {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">Synopsys × Glean</div>
+      <div class="hero-grid">
+        <div>
+          <h1>A trusted AI context layer for faster engineering and business execution</h1>
+          <p class="hero-sub">
+            As Synopsys advances its <strong>silicon-to-systems</strong> strategy and expands the use of <strong>AI across engineering workflows</strong>, the next challenge is not adding another point tool. It is making the right knowledge, decisions, and workflow context available across the enterprise — securely, explainably, and in the flow of work.
+          </p>
+          <div class="pill-row">
+            <div class="pill">Built to complement Microsoft</div>
+            <div class="pill">Trusted across enterprise systems</div>
+            <div class="pill">Secure, permission-aware AI</div>
+            <div class="pill">From answers to actions and agents</div>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="label">Executive thesis</div>
+          <div class="thesis">Copilot can remain a valuable productivity surface inside Microsoft. Glean adds the enterprise-wide context layer that helps Synopsys turn distributed knowledge into faster decisions, better execution, and more trusted AI workflows.</div>
+          <p>
+            The opportunity is to help teams move faster across product, engineering, quality, IT, and go-to-market by giving them one governed front door to enterprise knowledge and AI.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Mapped to Synopsys priorities</div>
+          <h2 class="section-title">Why this matters now</h2>
+        </div>
+        <div class="section-kicker">
+          Synopsys is publicly leaning into AI-led engineering productivity, deeper integration across silicon and systems, and workflows that help teams manage rising complexity faster and with greater confidence.
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="priority-card">
+          <div class="priority-num">1</div>
+          <h3>Accelerate engineering productivity in the age of AI</h3>
+          <p>As engineering complexity rises, teams need faster access to trusted design history, technical decisions, issue context, and expert knowledge — not just another chat interface.</p>
+        </article>
+        <article class="priority-card">
+          <div class="priority-num">2</div>
+          <h3>Connect more of the enterprise around a silicon-to-systems strategy</h3>
+          <p>Engineering outcomes increasingly depend on coordination across product, simulation, verification, quality, operations, support, and business teams. That requires context to flow across systems, not stay trapped in them.</p>
+        </article>
+        <article class="priority-card">
+          <div class="priority-num">3</div>
+          <h3>Scale AI under enterprise governance</h3>
+          <p>To expand AI safely, Synopsys needs answers and agents grounded in enterprise permissions, source systems, and observable usage — especially as teams adopt more models and assistants.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Business outcomes</div>
+          <h2 class="section-title">How Glean maps directly to measurable value</h2>
+        </div>
+      </div>
+      <div class="outcome-grid">
+        <article class="outcome-card">
+          <div class="topline">Faster ramp</div>
+          <h3>Reduce time-to-context for engineers and cross-functional teams</h3>
+          <p>Make design rationale, ownership, prior work, documentation, and decisions easy to find so new and existing team members can get productive faster.</p>
+        </article>
+        <article class="outcome-card">
+          <div class="topline">Better execution</div>
+          <h3>Cut time spent hunting across tools</h3>
+          <p>Bring together documents, discussions, tickets, knowledge bases, and people context in one place so teams spend less time searching and more time shipping.</p>
+        </article>
+        <article class="outcome-card">
+          <div class="topline">Higher quality decisions</div>
+          <h3>Improve decision quality with trusted, attributable answers</h3>
+          <p>Give leaders and teams a fast path to the right context, with source grounding and permissions, instead of relying on tribal knowledge or disconnected copilots.</p>
+        </article>
+        <article class="outcome-card">
+          <div class="topline">AI leverage</div>
+          <h3>Turn enterprise knowledge into reusable AI workflows</h3>
+          <p>Move from ad hoc prompting to repeatable assistants, apps, and agents that support onboarding, issue investigation, internal support, research, and operating reviews.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Copilot + Glean</div>
+          <h2 class="section-title">A complementary story for a Microsoft-first environment</h2>
+        </div>
+        <div class="section-kicker">
+          The strongest message for Synopsys is not rip-and-replace. It is preserving the value of Copilot inside Microsoft while adding a governed AI layer across the broader enterprise estate.
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="compare-card caution">
+          <h4>Where Copilot is strong</h4>
+          <ul>
+            <li>Personal productivity inside Microsoft applications and workflows</li>
+            <li>Drafting, meeting support, email, and document assistance</li>
+            <li>Familiarity for users already standardized on Microsoft</li>
+          </ul>
+        </article>
+        <article class="compare-card good">
+          <h4>Where Glean adds strategic value</h4>
+          <ul>
+            <li>Cross-system answers and enterprise context beyond a single vendor surface</li>
+            <li>Permission-aware search, assistant, agents, and apps in one platform</li>
+            <li>Stronger fit for tribal knowledge, engineering context, and workflow orchestration across teams</li>
+          </ul>
+        </article>
+      </div>
+      <div class="talk-track">
+        <p><strong>Suggested executive message:</strong> “Synopsys does not need to choose between Microsoft and Glean. Copilot can remain an important productivity interface inside Microsoft. Glean adds the enterprise context layer across the broader system landscape, helping teams find trusted answers, move work forward, and scale AI safely across more of the business.”</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Relevant customer stories</div>
+          <h2 class="section-title">Proof that resonates with a technical, security-conscious enterprise</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="story-card">
+          <h3>Pure Storage</h3>
+          <div class="story-metric">Faster answers across Jira, GitHub, and internal wikis</div>
+          <p>Pure Storage used Glean to connect knowledge across engineering, legal, and customer-facing teams. Engineers could find information instantly across Jira, GitHub, and internal wikis, helping reduce resolution times and wasted search effort while keeping access secure and permission-aware.</p>
+        </article>
+        <article class="story-card">
+          <h3>Confluent</h3>
+          <div class="story-metric">15,000+ hours saved monthly</div>
+          <p>Confluent deployed Glean across more than 20 systems so employees could surface relevant documents, deal cycles, help articles, and Slack context in one place. Support teams reduced investigation time per ticket by 5–10 minutes, while stronger onboarding and broad adoption helped improve productivity at scale.</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <article class="story-card">
+          <h3>Ericsson</h3>
+          <div class="story-metric">Secure, contextual AI at enterprise scale</div>
+          <p>Ericsson’s story reinforces the governance angle: opening enterprise data safely, raising AI literacy, and enabling teams to build useful agents without losing control. For a company balancing innovation with enterprise rigor, that is an important precedent.</p>
+        </article>
+        <article class="story-card">
+          <h3>Booking.com and Zillow</h3>
+          <div class="story-metric">Company-wide adoption and agent-driven workflows</div>
+          <p>Both stories show how Glean can move beyond search into broader enterprise AI adoption: helping large workforces find answers faster, ramp faster, and build practical AI workflows that support real work across teams.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-label">What Glean enables</div>
+          <h2 class="section-title">A platform approach, not another standalone assistant</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>What good looks like at Synopsys</h3>
+          <ul>
+            <li>One trusted front door to knowledge across the systems teams already use</li>
+            <li>Faster answers for engineering, product, quality, IT, and business users</li>
+            <li>Less dependence on tribal knowledge and fewer interruptions to experts</li>
+            <li>Reusable AI assistants and workflows grounded in enterprise context</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Where value can show up first</h3>
+          <ul>
+            <li>Engineering and product onboarding</li>
+            <li>Issue investigation and decision-history retrieval</li>
+            <li>Internal support, documentation access, and policy lookup</li>
+            <li>Executive prep, operating reviews, and cross-functional research</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="section-label">Customer-facing summary</div>
+        <h2 class="section-title">Executive value proposition</h2>
+        <p>
+          Synopsys is entering a new phase of AI-enabled engineering, where competitive advantage increasingly depends on how quickly teams can access the right context, apply institutional knowledge, and move from questions to execution. Glean helps Synopsys create that advantage by connecting enterprise knowledge across systems, enforcing permissions, and turning fragmented information into trusted answers, assistants, and workflows.
+        </p>
+        <p style="margin-top:14px;">
+          In a Microsoft-centric environment, Glean is not a replacement for existing investments. It is the enterprise-wide context layer that makes those investments more valuable by extending trusted AI beyond a single interface or vendor boundary. The result is faster ramp, less time lost to information hunting, better decision quality, and a more scalable foundation for governed AI across the business.
+        </p>
+        <div class="foot-note">
+          This version is intentionally customer-facing and framed around strategic outcomes, operating leverage, and enterprise AI readiness.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.GleanBridge.postMessage({
+      actionId: 'export-pdf',
+      type: 'glean-add-menu',
+      metadata: { label: 'Export as PDF', icon: 'export' }
+    });
+    window.GleanBridge.onMessage('action', function(data) {
+      if (data.actionId === 'export-pdf') window.print();
+    });
+
+    function prepareChartsForPrint() {
+      document.querySelectorAll('[_echarts_instance_]').forEach(function(el) {
+        var chart = echarts.getInstanceByDom(el);
+        if (!chart) return;
+        var img = new Image();
+        img.src = chart.getDataURL({ type: 'png', pixelRatio: 2 });
+        img.className = 'print-chart-img';
+        img.style.cssText =
+          'width:100%;height:100%;object-fit:contain;' +
+          'position:absolute;top:0;left:0;z-index:10;';
+        el.dataset.prevPosition = el.style.position;
+        el.style.position = 'relative';
+        el.appendChild(img);
+      });
+    }
+
+    function cleanUpAfterPrint() {
+      document.querySelectorAll('[_echarts_instance_]').forEach(function(el) {
+        var img = el.querySelector('.print-chart-img');
+        if (!img) return;
+        img.remove();
+        el.style.position = el.dataset.prevPosition || '';
+        delete el.dataset.prevPosition;
+      });
+    }
+
+    window.addEventListener('beforeprint', prepareChartsForPrint);
+    window.addEventListener('afterprint', cleanUpAfterPrint);
+  </script>
+</body>
+</html>
